@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>jQuery 도서관리 앱 · 2단계</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="eyebrow">BOOK MANAGEMENT / jQuery PRACTICE</div>
+        <h1>나의 도서관리 앱</h1>
+        <p>GPT와 함께 만드는 단계별 CRUD 실습 프로젝트</p>
+    </header>
+    <main>
+        <section class="stats" aria-label="도서 통계">
+            <div class="stat"><span class="key">전체 도서</span><strong id="totalCount" class="val">0</strong></div>
+            <div class="stat"><span class="key">대출 가능</span><strong id="availableCount" class="val">0</strong></div>
+            <div class="stat"><span class="key">대출 중</span><strong id="borrowedCount" class="val">0</strong></div>
+        </section>
+        <div class="layout">
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>도서 등록 · 수정</h2><span class="step-badge">실습 2/8</span>
+                </div>
+                <div class="panel-body">
+                    <form id="bookForm" autocomplete="off">
+                        <div class="field"><label for="titleInput">도서명 <span class="required">*</span></label><input
+                                id="titleInput" name="title" maxlength="100" placeholder="예: 처음 배우는 자바스크립트" required>
+                        </div>
+                        <div class="field"><label for="authorInput">저자 <span class="required">*</span></label><input
+                                id="authorInput" name="author" maxlength="80" placeholder="예: 홍길동" required></div>
+                        <div class="field"><label for="isbnInput">ISBN (선택)</label><input id="isbnInput" name="isbn"
+                                maxlength="24" placeholder="예: 978-89-1234-567-8"></div>
+                        <div class="field"><label for="publisherInput">출판사 (선택)</label><input id="publisherInput"
+                                name="publisher" maxlength="80" placeholder="출판사명"></div>
+                        <div class="form-actions"><button type="submit" id="saveButton" class="primary">도서
+                                등록</button><button type="button" id="cancelButton" class="secondary" hidden>수정
+                                취소</button></div>
+                        <p id="message" class="message" role="status" aria-live="polite"></p>
+                    </form>
+                    <div class="hint">등록 → 검색 → 수정/삭제 → 대출/반납 순서로 기능을 추가합니다.<br>도서명·저자는 필수, ISBN은 중복 입력을 허용하지 않습니다.
+                    </div>
+                </div>
+            </section>
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>도서 목록</h2><span id="displayCount" class="panel-sub">0권 표시</span>
+                </div>
+                <div class="panel-body">
+                    <div class="toolbar"><input type="search" id="searchInput" aria-label="도서 검색"
+                            placeholder="도서명 / 저자 / ISBN 검색"><select id="statusFilter" aria-label="대출 상태 필터">
+                            <option value="all">전체 상태</option>
+                            <option value="available">대출 가능</option>
+                            <option value="borrowed">대출 중</option>
+                        </select></div>
+                </div>
+                <div class="table-wrap">
+                    <table class="book-table">
+                        <thead>
+                            <tr>
+                                <th>도서명 · 출판사</th>
+                                <th>저자</th>
+                                <th>ISBN</th>
+                                <th>상태</th>
+                                <th>대출자</th>
+                                <th>관리</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookRows">
+                            <tr>
+                                <td class="empty" colspan="6">3단계에서 도서 데이터가 표시됩니다.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        <div class="footnote">교육용 개인 도서관리 앱 · 8단계에서 localStorage 저장 기능이 추가됩니다.</div>
+    </main>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script>if (!window.jQuery) { document.write('<script src="vendor/jquery-3.7.1.min.js"><\/script>') }</script>
+    <script src="app.js"></script>
+</body>
+
+</html>

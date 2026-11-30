@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 한 HTML 안에 두 개의 모바일 페이지를 선언합니다. -->
+<div data-role="page" id="home" data-theme="b">
+  <div data-role="header"><h1>경복궁 탐방 앱</h1></div>
+  <div data-role="content">
+    <ul data-role="listview" data-inset="true">
+      <li><a href="#intro">궁궐 소개</a></li>
+    </ul>
+  </div>
+</div>
+<div data-role="page" id="intro" data-theme="b">
+  <div data-role="collapsible-set">
+    <div data-role="collapsible" data-collapsed="false">
+      <h3>경복궁의 역사</h3>
+      <p>1395년에 창건된 조선의 법궁입니다.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

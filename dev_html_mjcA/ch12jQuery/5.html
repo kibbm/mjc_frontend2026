@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <!-- 링크를 붙여 넣어 사용. -->
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    
+</head>
+<body>
+    <label for="name">이름 입력</label>
+<input id="name" placeholder="이름을 입력하세요" />
+<p>미리보기: <strong id="preview">아직 입력되지 않음</strong></p>
+<script>
+$(function () {
+  $('#name').on('input', function () {
+    const name = $(this).val();
+    $('#preview').text(name || '아직 입력되지 않음');
+  });
+});
+</script>
+</body>
+</html>

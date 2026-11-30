@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <!-- 링크를 붙여 넣어 사용. -->
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    
+</head>
+<body>
+    <p id="secret" class="sample">🔎 숨겨진 학습 힌트: 선택자를 확인하세요.</p>
+<button id="hideBtn">숨기기</button>
+<button id="showBtn">보이기</button>
+<script>
+$(function () {
+  $('#hideBtn').on('click', function () { $('#secret').hide(); });
+  $('#showBtn').on('click', function () { $('#secret').show(); });
+});
+</script>
+</body>
+</html>

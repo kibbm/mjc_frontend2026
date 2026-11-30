@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>1단계 - 요구사항 분석</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="eyebrow">STEP 01 / REQUIREMENTS</div>
+        <h1>나의 도서관리 앱</h1>
+        <p>요구사항을 정리하고, 첫 화면을 확인합니다.</p>
+    </header>
+    <main>
+        <section class="panel">
+            <div class="panel-head">
+                <h2>1단계 학습 목표</h2>
+            </div>
+            <div class="panel-body">
+                <p>도서 등록 · 목록 · 검색 · 수정 · 삭제 · 대출 · 반납 · 저장</p>
+                <p>도서 1권의 데이터는 <code>id, title, author, isbn, publisher, status, borrower, borrowedAt</code>로 구성합니다.</p>
+                <p id="ready" class="message">jQuery 준비 상태를 확인하는 중입니다.</p>
+            </div>
+        </section>
+    </main>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script>if (!window.jQuery) { document.write('<script src="vendor/jquery-3.7.1.min.js"><\/script>') }</script>
+    <script src="app.js"></script>
+</body>
+
+</html>

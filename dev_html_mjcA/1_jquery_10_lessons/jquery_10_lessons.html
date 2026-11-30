@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>jQuery 한눈에 배우는 10가지 실습 | 인터랙티브 인포그래픽</title>
+<style>
+:root{--ink:#17263a;--muted:#65758b;--line:#dce5ed;--teal:#007d82;--mint:#e9fbf7;--navy:#102a43;--orange:#fb923c;--bg:#f5f8fc;--blue:#eaf4ff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,'Noto Sans KR','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}button,textarea,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}a{color:inherit;text-decoration:none}.shell{max-width:1220px;margin:auto;padding:0 28px}.hero{background:radial-gradient(circle at 88% 20%,#1c6c83 0,transparent 29%),linear-gradient(125deg,#0f2942,#123e52 64%,#11636e);color:#fff;position:relative;overflow:hidden}.hero:after{content:'$';font-weight:900;font-size:350px;opacity:.06;position:absolute;right:7%;top:-115px}.hero-inner{padding:70px 0 58px;position:relative;z-index:1}.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:#9eeadd;font-size:13px;font-weight:800}.hero h1{font-size:clamp(34px,5vw,64px);line-height:1.17;letter-spacing:-.045em;margin:16px 0 20px}.hero h1 em{font-style:normal;color:#a6f2dc}.hero p{color:#d4e5ec;max-width:780px;font-size:17px}.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}.hero-tags span{border:1px solid #6b9caa;border-radius:999px;padding:7px 13px;font-size:13px;background:#ffffff0b}.bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;box-shadow:0 3px 12px #112b4210}.bar-inner{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}.brand{font-weight:900;color:#116775;margin-right:auto}.filter{border:1px solid var(--line);border-radius:999px;background:white;padding:7px 13px;color:#3b5366}.filter.active{background:#146b75;color:white;border-color:#146b75}.progress-wrap{min-width:160px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;color:#185d68}.progress-bg{width:115px;height:9px;border-radius:99px;background:#dcebe9;overflow:hidden}.progress-fill{height:100%;width:0;background:#16a38d;transition:width .25s}.intro{padding:36px 0 8px}.section-title{font-size:27px;margin:0 0 8px;letter-spacing:-.03em}.subtitle{color:var(--muted);margin:0 0 22px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:white;border:1px solid var(--line);padding:19px;border-radius:18px;box-shadow:0 4px 13px #172a4010}.step b{display:block;font-size:16px;margin-bottom:5px}.step p{margin:0;color:var(--muted);font-size:14px}.step span{display:inline-block;color:#008a80;font-size:12px;font-weight:900;margin-bottom:8px}.syntax{background:#e8f5f4;border-radius:17px;border:1px solid #c8e7e2;padding:21px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.syntax code{background:#0b2e3c;color:#aef7d9;border-radius:9px;padding:12px 16px;font-size:16px;display:inline-block}.syntax p{color:#43616b;margin:0;max-width:620px;font-size:14px}.catalog{padding-top:48px}.catalog-intro{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:19px}.catalog-intro p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:22px;margin-bottom:24px;padding:27px;box-shadow:0 12px 28px #0e2c4210;scroll-margin-top:94px}.lesson-head{display:flex;align-items:center;gap:15px}.lesson-index{display:grid;place-items:center;width:58px;height:58px;flex-shrink:0;border-radius:17px;background:var(--mint);color:#007f73;font-weight:900;font-size:25px}.lesson h3{font-size:25px;letter-spacing:-.03em;margin:3px 0 0}.chips{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:#557186}.chips span{background:#f0f5fa;padding:2px 9px;border-radius:99px}.chips .level{color:#0e7c74;background:#d6f5eb;font-weight:800}.chips .level.기초{color:#205ba6;background:#e8f1ff}.chips .level.활용{color:#9a4a09;background:#fff1d8}.done{display:flex;align-items:center;gap:5px;font-size:13px;color:#607487;margin-left:auto;white-space:nowrap}.done input{accent-color:#088a7c;width:19px;height:19px}.desc{color:#42576d;font-size:15px;margin:17px 0}.flow{background:#f3f8fc;padding:11px 15px;border-radius:11px;font-size:14px;color:#526b7c;margin-bottom:18px}.flow span{font-weight:900;color:#0e6972;margin-right:8px}.workspace{display:grid;grid-template-columns:1.07fr 1fr;gap:14px}.editor-pane,.preview-pane{border:1px solid #dce5ed;border-radius:15px;overflow:hidden;min-width:0;position:relative}.pane-title{min-height:51px;display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#f5f8fb;font-weight:800;font-size:14px;gap:5px}.pane-title>div{display:flex;gap:5px;flex-wrap:wrap}.secondary{background:#fff;border:1px solid #d2dce5;padding:5px 8px;border-radius:8px;color:#4c6476;font-size:12px}.secondary:hover{background:#e8f4f2}.run-btn{border:none;background:#0c7480;color:#fff;border-radius:9px;padding:7px 13px;font-size:13px;font-weight:800}.run-btn:hover{background:#09545d}.code{display:block;width:100%;min-height:260px;height:270px;resize:vertical;border:0;outline:0;padding:16px;background:#15283a;color:#d5f2ee;font-family:'Consolas','Courier New',monospace;line-height:1.48;font-size:12.7px;tab-size:2;white-space:pre}.preview{display:block;width:100%;height:270px;border:0;background:#fff}.preview-placeholder{position:absolute;inset:52px 0 0;background:#fafdff;display:grid;place-items:center;text-align:center;color:#7b92a2;font-size:14px;padding:20px;pointer-events:none}.preview-pane.started .preview-placeholder{display:none}.mission{margin-top:17px;display:flex;align-items:center;gap:12px;padding:15px;border-radius:13px;background:#fff8ea;border:1px solid #ffe3a7;font-size:14px}.mission b{color:#9c580b;white-space:nowrap}.mission span{color:#6d5d43}.takeaway{padding:28px 0 70px}.takeaway-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.note{border-radius:18px;padding:23px;background:#fff;border:1px solid var(--line)}.note h3{margin:0 0 10px}.note p,.note li{color:#526b7c;font-size:14px}.note ul{padding-left:20px;margin:8px 0 0}footer{background:#0e293b;color:#bed4df;padding:22px;text-align:center;font-size:12px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#152a38;color:white;border-radius:99px;padding:10px 20px;box-shadow:0 6px 20px #0004;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}.toast.visible{opacity:1}.warning{margin-top:14px;padding:10px 14px;border-radius:10px;background:#fff0e9;color:#974b2b;font-size:13px;display:none}.warning.visible{display:block} @media(max-width:900px){.workspace{grid-template-columns:1fr}.preview{height:230px}.code{height:270px}.steps{grid-template-columns:1fr}.catalog-intro{display:block}}@media(max-width:600px){.shell{padding:0 15px}.hero-inner{padding:45px 0}.hero h1{font-size:35px}.lesson{padding:17px;border-radius:16px}.lesson-head{align-items:flex-start}.lesson-index{width:46px;height:46px;font-size:19px}.lesson h3{font-size:20px}.done{font-size:12px}.mission{display:block}.mission span{display:block;margin-top:5px}.takeaway-grid{grid-template-columns:1fr}.syntax{display:block}.syntax code{display:block;overflow:auto;margin-top:12px}.bar-inner{gap:7px}.progress-wrap{width:100%}}
+</style></head><body>
+<header class="hero"><div class="shell hero-inner"><div class="eyebrow">INTERACTIVE WEB CODING LAB · 10 EXAMPLES</div><h1>jQuery를 <em>눈으로 이해하고</em><br>손으로 완성하는 10가지 실습</h1><p>비전공자는 버튼을 눌러 웹페이지가 바뀌는 원리를 익히고, 전공자는 코드를 수정하면서 DOM 선택·이벤트·상태 관리를 실습하는 인터랙티브 인포그래픽입니다.</p><div class="hero-tags"><span>입문 → 기초 → 활용</span><span>코드 수정 + 즉시 실행</span><span>설치 없이 브라우저로</span><span>실습 완료 체크</span></div></div></header>
+<nav class="bar" aria-label="실습 난이도 필터"><div class="shell bar-inner"><a href="#top" class="brand">jQuery Lab <span style="color:#a3b4bd">/ 10</span></a><button class="filter active" data-filter="all">전체 10개</button><button class="filter" data-filter="입문">입문 4</button><button class="filter" data-filter="기초">기초 4</button><button class="filter" data-filter="활용">활용 2</button><div class="progress-wrap"><span id="progressLabel">0 / 10 완료</span><div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div></div></div></nav>
+<main id="top"><section class="shell intro"><h2 class="section-title">시작하기: 단 3단계</h2><p class="subtitle">아래 모든 예제는 코드 전체를 복사할 수도 있고, 브라우저 안에서 직접 고쳐 실행할 수도 있습니다.</p><div class="steps"><div class="step"><span>STEP 01</span><b>코드를 읽어요</b><p>HTML은 화면의 내용, jQuery는 화면에 일어날 동작을 담당해요.</p></div><div class="step"><span>STEP 02</span><b>코드 실행을 눌러요</b><p>결과 영역에서 실제 클릭·입력·추가·삭제 동작을 확인해요.</p></div><div class="step"><span>STEP 03</span><b>미션대로 수정해요</b><p>코드를 조금 바꾸고 다시 실행한 다음 완료를 체크해요.</p></div></div><div class="syntax"><div><b>jQuery 문법을 한 줄로 읽는 법</b><p>“id가 message인 요소를 찾아서, 글자를 안녕하세요로 바꿔 줘.”<br><b>$</b>는 jQuery 함수, <b>#message</b>는 CSS 선택자, <b>.text()</b>는 메서드입니다.</p></div><code>$('#message').text('안녕하세요');</code></div><div class="warning" id="cdnWarning" role="status">현재 jQuery가 불러와지지 않았습니다. 인터넷 연결을 확인해 주세요. 실습 코드는 온라인 CDN에서 jQuery를 불러옵니다.</div></section>
+<section class="shell catalog"><div class="catalog-intro"><div><h2 class="section-title">실습 10개 · 직접 실행해 보기</h2><p>문자와 색상 → 입력 처리 → 목록 조작 → 상태 관리 → 폼 검증</p></div><div style="font-size:13px;color:#5c7587">각 카드: <b>개념 → 실행 → 코드 수정 → 미션</b></div></div><article class="lesson" id="lesson-01" data-level="입문" data-index="0">
+  <div class="lesson-head"><div class="lesson-index">01</div><div><div class="chips"><span class="level 입문">입문</span><span>이벤트 · text()</span></div><h3>클릭하면 문장이 바뀌어요</h3></div><label class="done"><input type="checkbox" class="done-check" aria-label="01 완료 표시"> 완료</label></div>
+  <p class="desc">버튼을 눌렀을 때 화면의 글자가 변경되는 가장 기본적인 상호작용입니다.</p><div class="flow"><span>작동 흐름</span> 버튼 클릭 → click 이벤트 → 문장 변경</div>
+  <div class="workspace"><section class="editor-pane"><div class="pane-title">✎ 직접 수정하는 코드 <div><button class="secondary reset-btn">원본 복원</button><button class="secondary copy-btn">코드 복사</button></div></div><textarea class="code" spellcheck="false" aria-label="01번 HTML 및 jQuery 코드">&lt;p id=&quot;message&quot;&gt;안녕하세요! 버튼을 눌러보세요.&lt;/p&gt;
+&lt;button id=&quot;change&quot;&gt;인사 바꾸기&lt;/button&gt;
+&lt;script&gt;
+$(function () {
+  $(&#x27;#change&#x27;).on(&#x27;click&#x27;, function () {
+    $(&#x27;#message&#x27;).text(&#x27;반가워요! jQuery가 작동했어요.&#x27;);
+  });
+});
+&lt;/script&gt;</textarea></section>
+  <section class="preview-pane"><div class="pane-title">▶ 실행 결과 <button class="run-btn">코드 실행 ↗</button></div><iframe class="preview" title="01 실습 미리보기" sandbox="allow-scripts"></iframe><div class="preview-placeholder">위의 <b>코드 실행</b>을 누르면 결과가 표시됩니다.</div></section></div>
+  <div class="mission"><b>직접 해보기 · 미션 01</b><span>버튼 문구도 함께 변경해 보세요.</span></div>
+</article>
+<article class="lesson" id="lesson-02" data-level="입문" data-index="1">
+  <div class="lesson-head"><div class="lesson-index">02</div><div><div class="chips"><span class="level 입문">입문</span><span>css() · 선택자</span></div><h3>색과 스타일을 바꿔요</h3></div><label class="done"><input type="checkbox" class="done-check" aria-label="02 완료 표시"> 완료</label></div>
+  <p class="desc">HTML 요소를 선택한 뒤 CSS 속성을 바꾸는 연습입니다.</p><div class="flow"><span>작동 흐름</span> 요소 선택 → 클릭 → 색상·배경색 변경</div>
+  <div class="workspace"><section class="editor-pane"><div class="pane-title">✎ 직접 수정하는 코드 <div><button class="secondary reset-btn">원본 복원</button><button class="secondary copy-btn">코드 복사</button></div></div><textarea class="code" spellcheck="false" aria-label="02번 HTML 및 jQuery 코드">&lt;p id=&quot;colorText&quot; class=&quot;sample&quot;&gt;오늘의 색은 무엇일까요?&lt;/p&gt;
+&lt;button id=&quot;paint&quot;&gt;색상 바꾸기&lt;/button&gt;
+&lt;script&gt;
+$(function () {
+  $(&#x27;#paint&#x27;).on(&#x27;click&#x27;, function () {
+    $(&#x27;#colorText&#x27;).css({ color: &#x27;#6d28d9&#x27;, backgroundColor: &#x27;#ede9fe&#x27;, padding: &#x27;14px&#x27; });
+  });
+});
+&lt;/script&gt;</textarea></section>
+  <section class="preview-pane"><div class="pane-title">▶ 실행 결과 <button class="run-btn">코드 실행 ↗</button></div><iframe class="preview" title="02 실습 미리보기" sandbox="allow-scripts"></iframe><div class="preview-placeholder">위의 <b>코드 실행</b>을 누르면 결과가 표시됩니다.</div></section></div>
+  <div class="mission"><b>직접 해보기 · 미션 02</b><span>글자 크기를 24px로 바꾸는 코드를 추가해 보세요.</span></div>
+</article>
+<article class="lesson" id="lesson-03" data-level="입문" data-index="2">
+  <div class="lesson-head"><div class="lesson-index">03</div><div><div class="chips"><span class="level 입문">입문</span><span>hide() · show()</span></div><h3>보였다가 사라져요</h3></div><label class="done"><input type="checkbox" class="done-check" aria-label="03 완료 표시"> 완료</label></div>
+  <p class="desc">필요한 정보만 보여주는 화면을 만들어 봅니다.</p><div class="flow"><span>작동 흐름</span> 숨기기 클릭 → hide() / 표시 클릭 → show()</div>
+  <div class="workspace"><section class="editor-pane"><div class="pane-title">✎ 직접 수정하는 코드 <div><button class="secondary reset-btn">원본 복원</button><button class="secondary copy-btn">코드 복사</button></div></div><textarea class="code" spellcheck="false" aria-label="03번 HTML 및 jQuery 코드">&lt;p id=&quot;secret&quot; class=&quot;sample&quot;&gt;🔎 숨겨진 학습 힌트: 선택자를 확인하세요.&lt;/p&gt;
+&lt;button id=&quot;hideBtn&quot;&gt;숨기기&lt;/button&gt;
+&lt;button id=&quot;showBtn&quot;&gt;보이기&lt;/button&gt;
+&lt;script&gt;
+$(function () {
+  $(&#x27;#hideBtn&#x27;).on(&#x27;click&#x27;, function () { $(&#x27;#secret&#x27;).hide(); });
+  $(&#x27;#showBtn&#x27;).on(&#x27;click&#x27;, function () { $(&#x27;#secret&#x27;).show(); });
+});
+&lt;/script&gt;</textarea></section>
+  <section class="preview-pane"><div class="pane-title">▶ 실행 결과 <button class="run-btn">코드 실행 ↗</button></div><iframe class="preview" title="03 실습 미리보기" sandbox="allow-scripts"></iframe><div class="preview-placeholder">위의 <b>코드 실행</b>을 누르면 결과가 표시됩니다.</div></section></div>
+  <div class="mission"><b>직접 해보기 · 미션 03</b><span>버튼 하나로 show/hide를 바꾸는 toggle()을 찾아 적용해 보세요.</span></div>
+</article>
+<article class="lesson" id="lesson-04" data-level="입문" data-index="3">
+  <div class="lesson-head"><div class="lesson-index">04</div><div><div class="chips"><span class="level 입문">입문</span><span>toggleClass()</span></div><h3>클래스를 켜고 꺼요</h3></div><label class="done"><input type="checkbox" class="done-check" aria-label="04 완료 표시"> 완료</label></div>
+  <p class="desc">스타일을 JavaScript에서 일일이 바꾸는 대신 CSS 클래스를 전환합니다.</p><div class="flow"><span>작동 흐름</span> 클릭 → 클래스 추가/제거 → 디자인 변화</div>
+  <div class="workspace"><section class="editor-pane"><div class="pane-title">✎ 직접 수정하는 코드 <div><button class="secondary reset-btn">원본 복원</button><button class="secondary copy-btn">코드 복사</button></div></div><textarea class="code" spellcheck="false" aria-label="04번 HTML 및 jQuery 코드">&lt;style&gt;
+.card { padding: 18px; border: 2px solid #cbd5e1; border-radius: 14px; }
+.card.active { background: #fef3c7; border-color: #f59e0b; }
+&lt;/style&gt;
+&lt;div id=&quot;myCard&quot; class=&quot;card&quot;&gt;⭐ 클릭해서 즐겨찾기 상태를 바꿔요.&lt;/div&gt;
+&lt;button id=&quot;favorite&quot;&gt;즐겨찾기 토글&lt;/button&gt;
+&lt;script&gt;
+$(function () {
+  $(&#x27;#favorite&#x27;).on(&#x27;click&#x27;, function () {
+    $(&#x27;#myCard&#x27;).toggleClass(&#x27;active&#x27;);
+  });
+});
+&lt;/script&gt;</textarea></section>
+  <section class="preview-pane"><div class="pane-title">▶ 실행 결과 <button class="run-btn">코드 실행 ↗</button></div><iframe class="preview" title="04 실습 미리보기" sandbox="allow-scripts"></iframe><div class="preview-placeholder">위의 <b>코드 실행</b>을 누르면 결과가 표시됩니다.</div></section></div>
+  <div class="mission"><b>직접 해보기 · 미션 04</b><span>class 이름을 favorite로 바꾸고 CSS도 맞춰 보세요.</span></div>
+</article>
+<article class="lesson" id="lesson-05" data-level="기초" data-index="4">
+  <div class="lesson-head"><div class="lesson-index">05</div><div><div class="chips"><span class="level 기초">기초</span><span>input 이벤트 · val()</span></div><h3>입력한 글자를 바로 보여요</h3></div><label class="done"><input type="checkbox" class="done-check" aria-label="05 완료 표시"> 완료</label></div>
+  <p class="desc">사용자가 입력하는 내용을 실시간으로 화면에 반영합니다.</p><div class="flow"><span>작동 흐름</span> 키보드 입력 → val()로 읽기 → text()로 출력</div>
+  <div class="workspace"><section class="editor-pane"><div class="pane-title">✎ 직접 수정하는 코드 <div><button class="secondary reset-btn">원본 복원</button><button class="secondary copy-btn">코드 복사</button></div></div><textarea class="code" spellcheck="false" aria-label="05번 HTML 및 jQuery 코드">&lt;label for=&quot;name&quot;&gt;이름 입력&lt;/label&gt;
+&lt;input id=&quot;name&quot; placeholder=&quot;이름을 입력하세요&quot; /&gt;
+&lt;p&gt;미리보기: &lt;strong id=&quot;preview&quot;&gt;아직 입력되지 않음&lt;/strong&gt;&lt;/p&gt;
+&lt;script&gt;
+$(function () {
+  $(&#x27;#name&#x27;).on(&#x27;input&#x27;, function () {
+    const name = $(this).val();
+    $(&#x27;#preview&#x27;).text(name || &#x27;아직 입력되지 않음&#x27;);
+  });
+});
+&lt;/script&gt;</textarea></section>
+  <section class="preview-pane"><div class="pane-title">▶ 실행 결과 <button class="run-btn">코드 실행 ↗</button></div><iframe class="preview" title="05 실습 미리보기" sandbox="allow-scripts"></iframe><div class="preview-placeholder">위의 <b>코드 실행</b>을 누르면 결과가 표시됩니다.</div></section></div>
+  <div class="mission"><b>직접 해보기 · 미션 05</b><span>입력한 문자의 글자 수를 함께 출력해 보세요.</span></div>
+</article>
+<article class="lesson" id="lesson-06" data-level="기초" data-index="5">
+  <div class="lesson-head"><div class="lesson-index">06</div><div><div class="chips"><span class="level 기초">기초</span><span>append() · trim()</span></div><h3>할 일을 목록에 추가해요</h3></div><label class="done"><input type="checkbox" class="done-check" aria-label="06 완료 표시"> 완료</label></div>
+  <p class="desc">입력한 데이터를 화면에 새로운 요소로 추가합니다. 입력값은 HTML이 아니라 텍스트로 넣습니다.</p><div class="flow"><span>작동 흐름</span> 입력 → 빈 값 검사 → li 추가 → 입력창 비우기</div>
+  <div class="workspace"><section class="editor-pane"><div class="pane-title">✎ 직접 수정하는 코드 <div><button class="secondary reset-btn">원본 복원</button><button class="secondary copy-btn">코드 복사</button></div></div><textarea class="code" spellcheck="false" aria-label="06번 HTML 및 jQuery 코드">&lt;input id=&quot;todoInput&quot; placeholder=&quot;예: 강의 복습&quot; /&gt;
+&lt;button id=&quot;addTodo&quot;&gt;추가&lt;/button&gt;
+&lt;ul id=&quot;todoList&quot;&gt;&lt;li&gt;jQuery 연습하기&lt;/li&gt;&lt;/ul&gt;
+&lt;script&gt;
+$(function () {
+  $(&#x27;#addTodo&#x27;).on(&#x27;click&#x27;, function () {
+    const value = $(&#x27;#todoInput&#x27;).val().trim();
+    if (!value) return;
+    $(&#x27;&lt;li&gt;&#x27;).text(value).appendTo(&#x27;#todoList&#x27;);
+    $(&#x27;#todoInput&#x27;).val(&#x27;&#x27;).trigger(&#x27;focus&#x27;);
+  });
+});
+&lt;/script&gt;</textarea></section>
+  <section class="preview-pane"><div class="pane-title">▶ 실행 결과 <button class="run-btn">코드 실행 ↗</button></div><iframe class="preview" title="06 실습 미리보기" sandbox="allow-scripts"></iframe><div class="preview-placeholder">위의 <b>코드 실행</b>을 누르면 결과가 표시됩니다.</div></section></div>
+  <div class="mission"><b>직접 해보기 · 미션 06</b><span>할 일이 추가되면 총 개수를 표시해 보세요.</span></div>
+</article>
+<article class="lesson" id="lesson-07" data-level="기초" data-index="6">
+  <div class="lesson-head"><div class="lesson-index">07</div><div><div class="chips"><span class="level 기초">기초</span><span>이벤트 위임 · remove()</span></div><h3>목록에서 항목을 삭제해요</h3></div><label class="done"><input type="checkbox" class="done-check" aria-label="07 완료 표시"> 완료</label></div>
+  <p class="desc">나중에 추가된 요소에도 클릭 이벤트가 적용되도록 부모 요소에 이벤트를 연결합니다.</p><div class="flow"><span>작동 흐름</span> 버튼 클릭 → 가장 가까운 li 찾기 → 삭제</div>
+  <div class="workspace"><section class="editor-pane"><div class="pane-title">✎ 직접 수정하는 코드 <div><button class="secondary reset-btn">원본 복원</button><button class="secondary copy-btn">코드 복사</button></div></div><textarea class="code" spellcheck="false" aria-label="07번 HTML 및 jQuery 코드">&lt;input id=&quot;newItem&quot; placeholder=&quot;새 항목&quot; /&gt;
+&lt;button id=&quot;addItem&quot;&gt;항목 추가&lt;/button&gt;
+&lt;ul id=&quot;itemList&quot;&gt;
+  &lt;li&gt;HTML 공부 &lt;button class=&quot;del&quot;&gt;삭제&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;CSS 복습 &lt;button class=&quot;del&quot;&gt;삭제&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;script&gt;
+$(function () {
+  $(&#x27;#addItem&#x27;).on(&#x27;click&#x27;, function () {
+    const value = $(&#x27;#newItem&#x27;).val().trim();
+    if (!value) return;
+    const $li = $(&#x27;&lt;li&gt;&#x27;).text(value + &#x27; &#x27;);
+    $(&#x27;&lt;button&gt;&#x27;).addClass(&#x27;del&#x27;).text(&#x27;삭제&#x27;).appendTo($li);
+    $(&#x27;#itemList&#x27;).append($li);
+    $(&#x27;#newItem&#x27;).val(&#x27;&#x27;);
+  });
+  $(&#x27;#itemList&#x27;).on(&#x27;click&#x27;, &#x27;.del&#x27;, function () {
+    $(this).closest(&#x27;li&#x27;).remove();
+  });
+});
+&lt;/script&gt;</textarea></section>
+  <section class="preview-pane"><div class="pane-title">▶ 실행 결과 <button class="run-btn">코드 실행 ↗</button></div><iframe class="preview" title="07 실습 미리보기" sandbox="allow-scripts"></iframe><div class="preview-placeholder">위의 <b>코드 실행</b>을 누르면 결과가 표시됩니다.</div></section></div>
+  <div class="mission"><b>직접 해보기 · 미션 07</b><span>삭제 전에 confirm()으로 사용자에게 확인받아 보세요.</span></div>
+</article>
+<article class="lesson" id="lesson-08" data-level="기초" data-index="7">
+  <div class="lesson-head"><div class="lesson-index">08</div><div><div class="chips"><span class="level 기초">기초</span><span>변수 · 이벤트 · text()</span></div><h3>숫자 카운터를 만들어요</h3></div><label class="done"><input type="checkbox" class="done-check" aria-label="08 완료 표시"> 완료</label></div>
+  <p class="desc">변수의 값이 바뀌면 화면의 숫자도 갱신하도록 구현합니다.</p><div class="flow"><span>작동 흐름</span> 증가/감소 클릭 → 변수 연산 → 화면 갱신</div>
+  <div class="workspace"><section class="editor-pane"><div class="pane-title">✎ 직접 수정하는 코드 <div><button class="secondary reset-btn">원본 복원</button><button class="secondary copy-btn">코드 복사</button></div></div><textarea class="code" spellcheck="false" aria-label="08번 HTML 및 jQuery 코드">&lt;div class=&quot;number&quot; id=&quot;count&quot;&gt;0&lt;/div&gt;
+&lt;button id=&quot;minus&quot;&gt;− 1&lt;/button&gt;
+&lt;button id=&quot;plus&quot;&gt;+ 1&lt;/button&gt;
+&lt;button id=&quot;reset&quot;&gt;초기화&lt;/button&gt;
+&lt;script&gt;
+$(function () {
+  let count = 0;
+  function render() { $(&#x27;#count&#x27;).text(count); }
+  $(&#x27;#plus&#x27;).on(&#x27;click&#x27;, function () { count++; render(); });
+  $(&#x27;#minus&#x27;).on(&#x27;click&#x27;, function () { count--; render(); });
+  $(&#x27;#reset&#x27;).on(&#x27;click&#x27;, function () { count = 0; render(); });
+});
+&lt;/script&gt;</textarea></section>
+  <section class="preview-pane"><div class="pane-title">▶ 실행 결과 <button class="run-btn">코드 실행 ↗</button></div><iframe class="preview" title="08 실습 미리보기" sandbox="allow-scripts"></iframe><div class="preview-placeholder">위의 <b>코드 실행</b>을 누르면 결과가 표시됩니다.</div></section></div>
+  <div class="mission"><b>직접 해보기 · 미션 08</b><span>숫자가 0보다 작아지지 않도록 수정해 보세요.</span></div>
+</article>
+<article class="lesson" id="lesson-09" data-level="활용" data-index="8">
+  <div class="lesson-head"><div class="lesson-index">09</div><div><div class="chips"><span class="level 활용">활용</span><span>slideToggle() · 애니메이션</span></div><h3>FAQ를 펼치고 접어요</h3></div><label class="done"><input type="checkbox" class="done-check" aria-label="09 완료 표시"> 완료</label></div>
+  <p class="desc">자주 묻는 질문처럼 콘텐츠를 접었다 펼치는 UI입니다.</p><div class="flow"><span>작동 흐름</span> 질문 클릭 → 답변 영역 슬라이드 애니메이션</div>
+  <div class="workspace"><section class="editor-pane"><div class="pane-title">✎ 직접 수정하는 코드 <div><button class="secondary reset-btn">원본 복원</button><button class="secondary copy-btn">코드 복사</button></div></div><textarea class="code" spellcheck="false" aria-label="09번 HTML 및 jQuery 코드">&lt;button id=&quot;question&quot; aria-expanded=&quot;false&quot;&gt;Q. jQuery는 무엇인가요? ▾&lt;/button&gt;
+&lt;div id=&quot;answer&quot; class=&quot;sample&quot; style=&quot;display:none&quot;&gt;
+  JavaScript로 DOM 선택과 이벤트 처리를 편리하게 해 주는 라이브러리입니다.
+&lt;/div&gt;
+&lt;script&gt;
+$(function () {
+  $(&#x27;#question&#x27;).on(&#x27;click&#x27;, function () {
+    $(&#x27;#answer&#x27;).stop(true, true).slideToggle(250);
+    const expanded = $(this).attr(&#x27;aria-expanded&#x27;) === &#x27;true&#x27;;
+    $(this).attr(&#x27;aria-expanded&#x27;, String(!expanded));
+  });
+});
+&lt;/script&gt;</textarea></section>
+  <section class="preview-pane"><div class="pane-title">▶ 실행 결과 <button class="run-btn">코드 실행 ↗</button></div><iframe class="preview" title="09 실습 미리보기" sandbox="allow-scripts"></iframe><div class="preview-placeholder">위의 <b>코드 실행</b>을 누르면 결과가 표시됩니다.</div></section></div>
+  <div class="mission"><b>직접 해보기 · 미션 09</b><span>두 번째 질문과 답변을 추가해 보세요.</span></div>
+</article>
+<article class="lesson" id="lesson-10" data-level="활용" data-index="9">
+  <div class="lesson-head"><div class="lesson-index">10</div><div><div class="chips"><span class="level 활용">활용</span><span>submit · preventDefault() · val()</span></div><h3>간단한 폼을 검사해요</h3></div><label class="done"><input type="checkbox" class="done-check" aria-label="10 완료 표시"> 완료</label></div>
+  <p class="desc">제출 전에 필수 입력을 확인하고 오류 또는 성공 메시지를 보여줍니다.</p><div class="flow"><span>작동 흐름</span> 폼 제출 → 입력 검사 → 사용자에게 결과 안내</div>
+  <div class="workspace"><section class="editor-pane"><div class="pane-title">✎ 직접 수정하는 코드 <div><button class="secondary reset-btn">원본 복원</button><button class="secondary copy-btn">코드 복사</button></div></div><textarea class="code" spellcheck="false" aria-label="10번 HTML 및 jQuery 코드">&lt;form id=&quot;signup&quot; novalidate&gt;
+  &lt;label for=&quot;email&quot;&gt;이메일&lt;/label&gt;
+  &lt;input id=&quot;email&quot; type=&quot;email&quot; placeholder=&quot;hello@example.com&quot; /&gt;
+  &lt;label for=&quot;nickname&quot;&gt;닉네임&lt;/label&gt;
+  &lt;input id=&quot;nickname&quot; placeholder=&quot;2글자 이상&quot; /&gt;
+  &lt;button type=&quot;submit&quot;&gt;가입 확인&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id=&quot;result&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+$(function () {
+  $(&#x27;#signup&#x27;).on(&#x27;submit&#x27;, function (event) {
+    event.preventDefault();
+    const email = $(&#x27;#email&#x27;).val().trim();
+    const nickname = $(&#x27;#nickname&#x27;).val().trim();
+    if (!email || nickname.length &lt; 2) {
+      $(&#x27;#result&#x27;).text(&#x27;이메일과 2글자 이상 닉네임을 입력하세요.&#x27;);
+      return;
+    }
+    $(&#x27;#result&#x27;).text(nickname + &#x27;님, 입력이 확인되었습니다!&#x27;);
+  });
+});
+&lt;/script&gt;</textarea></section>
+  <section class="preview-pane"><div class="pane-title">▶ 실행 결과 <button class="run-btn">코드 실행 ↗</button></div><iframe class="preview" title="10 실습 미리보기" sandbox="allow-scripts"></iframe><div class="preview-placeholder">위의 <b>코드 실행</b>을 누르면 결과가 표시됩니다.</div></section></div>
+  <div class="mission"><b>직접 해보기 · 미션 10</b><span>이메일에 @ 기호가 포함됐는지도 검사해 보세요.</span></div>
+</article></section>
+<section class="shell takeaway"><h2 class="section-title">학습 정리 · 비전공자와 전공자에게</h2><div class="takeaway-grid"><div class="note"><h3>비전공자 확인 질문</h3><ul><li>HTML이 하는 일과 jQuery가 하는 일을 구분할 수 있나요?</li><li><code>$('#id')</code>가 무엇을 찾는지 말할 수 있나요?</li><li>사용자가 클릭하거나 입력하면 화면에서 어떤 변화가 일어나나요?</li></ul></div><div class="note"><h3>전공자 확장 과제</h3><ul><li><code>.on()</code>을 이용한 이벤트 위임이 필요한 경우는?</li><li>입력값은 왜 <code>.html()</code>보다 <code>.text()</code>로 출력하는 것이 안전한가요?</li><li>선택한 실습 1개를 순수 JavaScript의 <code>querySelector()</code>와 <code>addEventListener()</code>로 다시 작성해 보세요.</li></ul></div></div><div class="note" style="margin-top:16px"><h3>강의 운영 예시 · 150분</h3><p>도입 15분 → 입문 4개(35분) → 기초 4개(50분) → 활용 2개(30분) → 정리·확장 20분. <b>휴식 시간은 별도로 편성</b>하세요. 실습 번호 06~10은 학생 진도에 따라 선택적으로 축소해도 됩니다.</p><p><b>사용 환경:</b> 최신 웹 브라우저, 인터넷 연결(jQuery CDN). 예제는 각기 독립된 iframe에서 동작하며, 코드를 수정한 뒤 실행하면 해당 예제만 초기화됩니다. 교육용 예제는 서버로 데이터를 전송하지 않습니다.</p></div></section></main><footer>jQuery Interactive Infographic Lab · HTML5 · CSS3 · jQuery 4.0.0 · 교육용 자료</footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  const LIB='https://code.jquery.com/jquery-4.0.0.min.js';
+  const lessons=[...document.querySelectorAll('.lesson')];
+  function makeDocument(content){
+    const base=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:15px/1.6 system-ui,'Malgun Gothic',sans-serif;padding:18px;margin:0;color:#243b53}button{background:#137987;color:white;border:0;border-radius:8px;padding:9px 13px;margin:5px 4px 7px 0;cursor:pointer}button:hover{background:#0e5862}input{padding:9px;border:1px solid #bed0d9;border-radius:8px;max-width:100%;margin:5px 4px 8px 0}label{display:block;font-size:13px;font-weight:bold}p{overflow-wrap:anywhere}.sample{background:#ecf7fb;border-radius:10px;padding:13px}.number{font-size:39px;font-weight:900;color:#0a7380}ul{padding-left:23px}li{margin:7px 0}li button{padding:4px 9px;font-size:12px}#result{color:#146d77;font-weight:700}</style><script src="${LIB}"><\/script></head><body>`;
+    return base+content+'</body></html>';
+  }
+  function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('visible');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.remove('visible'),1800)}
+  lessons.forEach((lesson,index)=>{
+    const editor=lesson.querySelector('.code');const original=editor.value;
+    lesson.querySelector('.run-btn').addEventListener('click',()=>{
+      const f=lesson.querySelector('iframe');f.srcdoc=makeDocument(editor.value);lesson.querySelector('.preview-pane').classList.add('started');toast((index+1)+'번 코드를 실행했습니다');
+    });
+    lesson.querySelector('.reset-btn').addEventListener('click',()=>{editor.value=original;toast('원본 코드로 복원했습니다')});
+    lesson.querySelector('.copy-btn').addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(editor.value);toast('코드를 복사했습니다')}catch(e){editor.focus();editor.select();toast('코드를 선택했습니다. Ctrl+C로 복사하세요')}
+    });
+    const checkbox=lesson.querySelector('.done-check');
+    checkbox.checked=localStorage.getItem('jq-lab-'+index)==='1';
+    checkbox.addEventListener('change',()=>{localStorage.setItem('jq-lab-'+index,checkbox.checked?'1':'0');progress()});
+  });
+  function progress(){let n=document.querySelectorAll('.done-check:checked').length;document.getElementById('progressLabel').textContent=n+' / 10 완료';document.getElementById('progressFill').style.width=(n*10)+'%'}progress();
+  document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+    const value=btn.dataset.filter;lessons.forEach(x=>x.hidden=value!=='all'&&x.dataset.level!==value);
+  }));
+})();
+</script></body></html>

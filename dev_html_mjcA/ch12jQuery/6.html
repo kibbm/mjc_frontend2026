@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <!-- 링크를 붙여 넣어 사용. -->
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    
+</head>
+<body>
+    <input id="todoInput" placeholder="예: 강의 복습" />
+<button id="addTodo">추가</button>
+<ul id="todoList"><li>jQuery 연습하기</li></ul>
+<script>
+$(function () {
+  $('#addTodo').on('click', function () {
+    const value = $('#todoInput').val().trim();
+    if (!value) return;
+    $('<li>').text(value).appendTo('#todoList');
+    $('#todoInput').val('').trigger('focus');
+  });
+});
+</script>
+</body>
+</html>

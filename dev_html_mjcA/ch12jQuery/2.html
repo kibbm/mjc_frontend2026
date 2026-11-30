@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- 링크를 붙여 넣어 사용. -->
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+
+</head>
+
+<body>
+    <p id="colorText" class="sample">오늘의 색은 무엇일까요?</p>
+    <button id="paint">색상 바꾸기</button>
+    <script>
+        $(function () {
+            $('#paint').on('click', function () {
+                $('#colorText').css({ color: '#6d28d9', backgroundColor: '#ede9fe', padding: '14px' });
+            });
+        });
+    </script>
+</body>
+
+</html>
